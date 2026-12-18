@@ -10,3 +10,6 @@ Research and development of neural network-based character animation.
 - [Unreal Engine - AnimGen](https://dev.epicgames.com/community/learning/tutorials/ZdmRa/unreal-engine-animgen)
 
 [ZeroToAnimGen](ZeroToAnimGen/README.md)
+
+[AnimGen GASP](AnimGen_GASP/README.md)
+

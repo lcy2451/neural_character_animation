@@ -124,13 +124,13 @@ LogPython: Error: [Failure] Installing Python Dependencies...
 在 Windows 的 CMD 中执行以下命令，注意不是 Unreal Editor 内的控制台。执行前，请将命令中的「项目路径」替换为实际的项目存放路径，
 并确保 CMD 当前目录为 Wheel 安装包所在的目录。
 ```commandline
-"项目路径\AnimGenTrain\Intermediate\PipInstall\Scripts\python.exe" -m pip install --no-deps "torch-2.5.1+cu124-cp311-cp311-win_amd64.whl"
+"项目路径\Intermediate\PipInstall\Scripts\python.exe" -m pip install --no-deps "torch-2.5.1+cu124-cp311-cp311-win_amd64.whl"
 
-"项目路径\AnimGenTrain\Intermediate\PipInstall\Scripts\python.exe" -m pip install --no-deps "torchaudio-2.5.1+cu124-cp311-cp311-win_amd64.whl"
+"项目路径\Intermediate\PipInstall\Scripts\python.exe" -m pip install --no-deps "torchaudio-2.5.1+cu124-cp311-cp311-win_amd64.whl"
 
-"项目路径\AnimGenTrain\Intermediate\PipInstall\Scripts\python.exe" -m pip install --no-deps "torchvision-0.20.1+cu124-cp311-cp311-win_amd64.whl"
+"项目路径\Intermediate\PipInstall\Scripts\python.exe" -m pip install --no-deps "torchvision-0.20.1+cu124-cp311-cp311-win_amd64.whl"
 
-"项目路径\AnimGenTrain\Intermediate\PipInstall\Scripts\python.exe" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes  -r "项目路径/AnimGenTrain/Intermediate/PipInstall/merged_requirements.txt" -i https://pypi.tuna.tsinghua.edu.cn/simple
+"项目路径\Intermediate\PipInstall\Scripts\python.exe" -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes  -r "项目路径/Intermediate/PipInstall/merged_requirements.txt" -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 ---
