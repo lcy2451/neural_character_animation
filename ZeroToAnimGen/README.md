@@ -3,7 +3,6 @@ https://dev.epicgames.com/community/learning/tutorials/eGME/unreal-engine-animge
 
 https://www.youtube.com/watch?v=cbrVDjGSjaU
 
-AnimGen 允许用户在 Unreal Engine 中使用机器学习创建角色控制器
 
 AnimGen 是 Unreal Engine 5.8 的实验性插件，提供运行时（Runtime）和编辑器内置的训练工具，允许用户使用自己的动画数据训练神经网络，从而获得所需的动画风格。
 
@@ -19,7 +18,6 @@ AnimGen 是 Unreal Engine 5.8 的实验性插件，提供运行时（Runtime）�
 ### 然而，这也带来了一些缺点：
 
 - 重新训练可能需要数小时，因此迭代过程可能较为缓慢。
-- 由于现有的动画资源不再被引用，因此需要格外注意，并且在元数据（如 AnimNotify）的管理方面存在一些限制。
 - 由于现有的动画资源不再被引用，因此需要格外注意，并且在元数据（如 AnimNotify）的管理方面存在一些限制。
 - 在控制角色的精确姿态和动画时，会牺牲一定程度的底层控制能力和调试能力。
 
@@ -39,7 +37,7 @@ Mover 是一个虚幻引擎插件，支持模块化的 Actor 移动，并通过�
 
 重新打开项目
 
-我从 AnimGen 例子中找到两个动画来训练（教程）， 
+我从 AnimGen 例子中找到两个动画来训练（教程）
 - Civ_Loc_Walk_Neutral_Male_T2.FBX 
 - Civ_Loc_WalkStrafe_Neutral_Male_T1.FBX 
 
@@ -47,7 +45,6 @@ Mover 是一个虚幻引擎插件，支持模块化的 Actor 移动，并通过�
 包括转向、起步和停止等动作，尽可能覆盖角色可能采用的各种行走方式，以及不同角度的转向动作，以及其他诸如此类的动作。
 
 非常重要的一点是， 这里的根关节已经设置了关键帧。如果没有为它设置关键帧，那么后续就无法自动对它进行动画处理。
-如果没有为它设置关键帧，那么后续就无法自动对它进行动画处理。
 
 因此，请确保它已经设置了关键帧，并确保场景帧率与动画数据的关键帧采样率一致。
 
@@ -56,6 +53,8 @@ Mover 是一个虚幻引擎插件，支持模块化的 Actor 移动，并通过�
 ![导入动画.png](img/导入动画.png)
 
 并在两个动画上启用强制根骼锁定和启用根骨骼运动， 让根骨骼跟随角色动， 而不是在原点
+
+![启用根运动.png](img/启用根运动.png)
 
 ---
 
@@ -71,11 +70,16 @@ Mover 是一个虚幻引擎插件，支持模块化的 Actor 移动，并通过�
 
 我们还可以添加一个镜像数据表。这样就能让我们查看镜像版本。
 
-这个模型已经有一个了。
+虽然资产已经有了一个镜像数据表， 可以直接用， 但是我还是想自己尝试一下, 创建一个 `Mirror Data Table`， 选择 `UEFN_Mannequin`骨骼,
+命名为 `MDT_UEFN`
 
-![MirrorDataTable](img/MirrorDataTable.png)
+因为 UEFN Mannequin 的骨骼命名比较规范，镜像数据表可以根据 _l 和 _r 自动建立左右骨骼的对应关系。所以镜像数据表可以直接用
 
-然后在 动画数据库 资产左侧可以看到刚才拖入的动画和镜像出来的， 可以拖动它们查看效果
+回到动画数据库加载就可以了
+
+![MirrorDataTable.png](img/MirrorDataTable.png)
+
+在 动画数据库 资产左侧可以看到刚才拖入的动画和镜像出来的， 可以拖动它们查看效果
 
 ---
 
@@ -137,7 +141,7 @@ LogPython: Error: [Failure] Installing Python Dependencies...
 
 那么，我们打开这个自编码器资产。在这里，我们需要选择一个用于训练的动画数据库。因此，我们可以直接选择之前创建的动画数据库。
 
-这里提供了各种设置，用于控制具体的训练方式。
+这里提供了各种设置，用于控制具体的训练。
 
 首先，我们需要排除一些骨骼。
 
@@ -262,7 +266,7 @@ TagRanges 参数的意思是标签及其对应的帧范围列表。
 动画通知的范围是 T-pose 结束后到结束 T-pose 开始前
 ![动画通知范围](img/动画通知范围.png)
 
-对另一个动画 `Civ_Loc_WalkStrafe_Neutral_Male_T1.FBX`
+对另一个动画 `Civ_Loc_WalkStrafe_Neutral_Male_T1` 也做同样的事
 
 现在回到 Controller，我们可以通过 Frame Ranges（帧范围） 选项，指定动画数据库中哪些部分用于训练。
 
@@ -328,13 +332,13 @@ TagRanges 参数的意思是标签及其对应的帧范围列表。
 
 ![胶囊体参数](img/胶囊体参数.png)
 
-接下来，我要添加一个 Skeletal Mesh Component（骨骼网格体组件）。
+接下来，我要在 Capsule Collision下添加一个 Skeletal Mesh Component（骨骼网格体组件）。
 
-然后将它设置为我们的 UE4 Mannequin（UE4 人体模型）。
+然后将它设置为我们的 SKM_UEFN_Mannequin。
 
 接着将它向下平移，使其位于胶囊体内部。
 
-我们还需要添加一个 Mover Component（Mover 组件）。
+我们还需要添加一个 Mover 组件 在Root下。
 
 它的作用有点类似于 Character Movement Component（角色移动组件）。
 
@@ -344,7 +348,7 @@ TagRanges 参数的意思是标签及其对应的帧范围列表。
 
 我会添加一个名为 Walking（行走） 的移动模式。
 
-然后我们使用 Smooth Walking（平滑行走） 模式。
+然后我们使用 Smooth Walking Mode（平滑行走） 模式。
 
 我打算稍微调整一下默认设置，让角色的移动更加真实一些，不那么灵敏，动作响应也不要那么快。
 
@@ -403,7 +407,7 @@ TagRanges 参数的意思是标签及其对应的帧范围列表。
 
 在这里，我们希望由我们的角色来控制它（Possessed）。
 
-所以，我现在要将它设置为玩家 0 自动激活（Auto Activate for Player 0）。
+所以，我现在要将它设置为玩家 0 自动激活。
 
 ![相机Actor细节选择Player0.png](img/相机Actor细节选择Player0.png)
 
